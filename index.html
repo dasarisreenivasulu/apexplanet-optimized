@@ -1,0 +1,242 @@
+<!-- portfolio.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Name — Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f1724;
+      --card: #111827;
+      --accent: #7c3aed;
+      --muted: #94a3b8;
+      --glass: rgba(255, 255, 255, 0.04);
+      --maxw: 1100px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #071025 0%, #071027 70%);
+      color: #e6eef8;
+      line-height: 1.5;
+    }
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 28px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 28px;
+    }
+    .brand { display: flex; gap: 12px; align-items: center; }
+    .logo { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), #3b82f6); }
+    .brand-name { font-weight: 700; }
+    .brand-role { font-size: 12px; color: var(--muted); }
+    nav a {
+      color: var(--muted); text-decoration: none; margin: 0 8px; font-weight: 600;
+    }
+    nav a.active, nav a:hover { color: #fff; }
+
+    .card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6);
+    }
+    .hero {
+      display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: center;
+      margin-bottom: 28px;
+    }
+    .intro h1 { margin: 0 0 8px; font-size: 28px; }
+    .intro p { color: var(--muted); margin: 0 0 12px; }
+    .skills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .skill {
+      background: var(--glass); padding: 6px 10px; border-radius: 999px;
+      color: var(--muted); font-size: 13px;
+    }
+    .cta { display: flex; gap: 10px; margin-top: 14px; }
+    .btn {
+      padding: 10px 14px; border-radius: 8px; cursor: pointer;
+      border: 0; font-weight: 600; text-decoration: none;
+    }
+    .btn.primary { background: var(--accent); color: white; }
+    .btn.ghost {
+      background: transparent; color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* Projects grid */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px;
+    }
+    .project {
+      padding: 14px; border-radius: 10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    }
+    .project h3 { margin: 0 0 6px; }
+    .project p { color: var(--muted); margin: 0 0 10px; font-size: 14px; }
+    .meta {
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font-size: 13px;
+    }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr 360px; gap: 16px; margin-top: 12px; }
+    input, textarea {
+      width: 100%; padding: 10px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.04);
+      background: transparent; color: #e6eef8;
+    }
+    textarea { min-height: 140px; resize: vertical; }
+    footer { margin-top: 28px; color: var(--muted); text-align: center; font-size: 14px; }
+
+    /* Utilities */
+    .muted { color: var(--muted); }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero, .contact-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 580px) {
+      header { flex-direction: column; align-items: flex-start; }
+      nav { margin-top: 8px; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="brand-name">Your Name</div>
+          <div class="brand-role">Frontend • Fullstack • Designer</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about" class="active">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- About -->
+      <section id="about" class="hero">
+        <div class="card intro">
+          <h1>Hi — I’m <span style="color:var(--accent)">Your Name</span></h1>
+          <p>I build responsive web apps and delightful UI experiences. I’m currently focusing on full-stack projects and developer tooling.</p>
+          <div class="skills" aria-label="skills">
+            <span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span>
+            <span class="skill">React</span><span class="skill">Node.js</span><span class="skill">MongoDB</span>
+          </div>
+          <div class="cta">
+            <button class="btn primary" id="contactBtn">Contact Me</button>
+            <a href="#" class="btn ghost" id="cvBtn">Download CV</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Quick stats</h3>
+          <p class="muted">Selected highlights</p>
+          <ul class="muted" style="padding-left:18px; margin:0;">
+            <li>5+ production projects</li>
+            <li>Open-source contributions</li>
+            <li>Competitive programming experience</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="card" style="margin-bottom:12px">
+        <h2>Projects</h2>
+        <p class="muted" style="margin-top:6px">Featured work — click to view</p>
+        <div class="projects-grid">
+          <article class="project">
+            <h3>Campus Bridge</h3>
+            <p>Integrated LMS + coding practice platform. Full-stack (Node/Express/Mongo + React UI).</p>
+            <div class="meta"><span>React • Node</span><a href="#" class="project-link">View</a></div>
+          </article>
+          <article class="project">
+            <h3>ZingBite</h3>
+            <p>Food delivery UI with JSP backend and responsive glassy design.</p>
+            <div class="meta"><span>JSP • CSS</span><a href="#" class="project-link">View</a></div>
+          </article>
+          <article class="project">
+            <h3>ToDo Pro</h3>
+            <p>Offline-first task manager using localStorage and modern JS.</p>
+            <div class="meta"><span>Vanilla JS</span><a href="#" class="project-link">View</a></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="card">
+        <h2>Contact</h2>
+        <div class="contact-grid">
+          <div>
+            <p class="muted">Want to work together? Send me a message and I’ll reply within a couple of days.</p>
+            <form id="contactForm">
+              <input id="name" placeholder="Your name" required />
+              <input id="email" type="email" placeholder="Email" required />
+              <textarea id="message" placeholder="Message" required></textarea>
+              <div style="margin-top:10px"><button class="btn primary" type="submit">Send message</button></div>
+            </form>
+          </div>
+          <div style="padding-left:12px">
+            <h3>Get in touch</h3>
+            <p class="muted">Email: youremail@example.com<br/>Location: City, Country</p>
+            <div style="margin-top:18px">
+              <strong style="display:block">Social</strong>
+              <p class="muted" style="margin:6px 0">GitHub • LinkedIn • Twitter</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>© <span id="year"></span> Your Name — Built with HTML, CSS & JS</footer>
+  </div>
+
+  <script>
+    // Update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Navigation active link
+    const links = document.querySelectorAll('nav a');
+    links.forEach(a => {
+      a.addEventListener('click', e => {
+        links.forEach(x => x.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+      });
+    });
+
+    // Contact button scroll
+    document.getElementById('contactBtn').addEventListener('click', () => {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // CV download placeholder
+    document.getElementById('cvBtn').addEventListener('click', e => {
+      e.preventDefault();
+      alert('Download CV placeholder');
+    });
+
+    // Project link placeholder
+    document.querySelectorAll('.project-link').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        alert('Open project placeholder — replace with real links.');
+      });
+    });
+
+    // Contact form
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Thanks — message sent (demo).');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
